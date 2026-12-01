@@ -3,6 +3,7 @@
 from manim import *
 import sympy as sp
 import numpy as np
+from main import give_render_value
 final_coefficients=[]
 final_powers=[]
 null_points=[]
@@ -19,7 +20,7 @@ class Derivatives(Scene):
         accepted=False
 
         #get User Input
-
+        give_render_value("1")
         while accepted==False:
             accepted=True
             func=str(input())

@@ -8,7 +8,7 @@ final_powers=[]
 null_points=[]
 extreme_points=[]
 turning_points=[]
-
+first_zeros=[]
 zeros_x_coords=[[],[],[]]
 
 def create_functions(coefficients,powers):
@@ -25,6 +25,8 @@ def create_functions(coefficients,powers):
                         
                         
                         zeros_x_coords[i].append(s)
+                        if i==0:
+                            first_zeros.append(s)
                         
                 except:
                     print("weird zeros, don't worry")
@@ -189,18 +191,21 @@ def give_values(input):
             else:
                 text=text+rf"{co[0]}*x^{co[1]}"
             texts.append(text)
-    
+    for i in range(0,len(first_zeros)):
+        first_zeros[i]=round(first_zeros[i],3)
     print(final_coefficients)
     print(final_powers)
     print(zeros_x_coords)
     print(extreme_points)
     print(turning_points)
     print(texts)
+    print(first_zeros)
+    
     #zeros von erster funktion besonders
     #hier funktionen zusammensetzen
-         
-        
+    result={"functions":texts,"extreme_points":extreme_points,"turning_points":turning_points,"zeros":first_zeros}    
+    return result    
 
-give_values("3x3")
+give_values("3x3+1")
 
     

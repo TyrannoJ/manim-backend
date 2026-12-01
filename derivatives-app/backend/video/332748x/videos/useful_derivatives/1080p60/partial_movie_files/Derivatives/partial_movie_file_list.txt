@@ -1,0 +1,13 @@
+# This file records the segment order used by Manim.
+file 'file:/home/julius/Desktop/manim-backend/derivatives-app/backend/video/332748x/videos/useful_derivatives/1080p60/partial_movie_files/Derivatives/6a55c6ee429bd5748a2860cb2060d2ffb53f994b5466d21ae8962c6a086a8222.mp4'
+file 'file:/home/julius/Desktop/manim-backend/derivatives-app/backend/video/332748x/videos/useful_derivatives/1080p60/partial_movie_files/Derivatives/9f8818f0384944c2d99fd9b36bf8bbe7c47c923ff8040809e330ebd09d4cf659.mp4'
+file 'file:/home/julius/Desktop/manim-backend/derivatives-app/backend/video/332748x/videos/useful_derivatives/1080p60/partial_movie_files/Derivatives/3c769200da12d5765e3f80ee97c7c7c7bd3b6e49f1f724e1842fa979a5328680.mp4'
+file 'file:/home/julius/Desktop/manim-backend/derivatives-app/backend/video/332748x/videos/useful_derivatives/1080p60/partial_movie_files/Derivatives/d743eee35f9bd5a768e03d34a3ad2e9ab234970a7568bb7498c5fe31656c92fb.mp4'
+file 'file:/home/julius/Desktop/manim-backend/derivatives-app/backend/video/332748x/videos/useful_derivatives/1080p60/partial_movie_files/Derivatives/a3ed7ed1b6a4d7b794cf2210e138e9001be629623af289efc61e847392452e60.mp4'
+file 'file:/home/julius/Desktop/manim-backend/derivatives-app/backend/video/332748x/videos/useful_derivatives/1080p60/partial_movie_files/Derivatives/a24150f590aa9d0d2a8a06861105c89b706a0c4006206071783cd50f91393b60.mp4'
+file 'file:/home/julius/Desktop/manim-backend/derivatives-app/backend/video/332748x/videos/useful_derivatives/1080p60/partial_movie_files/Derivatives/7b5dd959f0f9e9e3b1a41f012d05e608d1e10cc82ced6e73fa51164823b1d129.mp4'
+file 'file:/home/julius/Desktop/manim-backend/derivatives-app/backend/video/332748x/videos/useful_derivatives/1080p60/partial_movie_files/Derivatives/0ad8d4320ce1bdb979a940f599a8e445207eb0eb817dfdf6fda827c47552d83e.mp4'
+file 'file:/home/julius/Desktop/manim-backend/derivatives-app/backend/video/332748x/videos/useful_derivatives/1080p60/partial_movie_files/Derivatives/1b32b6d211400e619173071ebfbbb4ded3816215786da199c47064138da67eba.mp4'
+file 'file:/home/julius/Desktop/manim-backend/derivatives-app/backend/video/332748x/videos/useful_derivatives/1080p60/partial_movie_files/Derivatives/ac2da8c37b3e1792352ee73c2cd6d30ac08b08a1c6d07454e2c5d88af2399e62.mp4'
+file 'file:/home/julius/Desktop/manim-backend/derivatives-app/backend/video/332748x/videos/useful_derivatives/1080p60/partial_movie_files/Derivatives/4dcbf665957a57c9a7d555cb2fedbdc364acd0bf810ba8fc791242a9cdc10c1b.mp4'
+file 'file:/home/julius/Desktop/manim-backend/derivatives-app/backend/video/332748x/videos/useful_derivatives/1080p60/partial_movie_files/Derivatives/cce440ce8b8afe827edc5ef35ae751fb5bc0895cc69205212046783d54c2a8b2.mp4'
