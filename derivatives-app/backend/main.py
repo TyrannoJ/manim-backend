@@ -10,9 +10,11 @@ import derivative_values
 #uvicorn main:app --reload
 #uvicorn main:app --host 0.0.0.0 --port 8000
 #cloudflared tunnel --url http://localhost:8000
+#uvicorn main:app --host 0.0.0.0 --port 8000 --workers 4 --no-access-log --reload 
 app = FastAPI()
 # Allow your Vercel frontend to call this API
 #kein slash hinten an origins
+render_progress="nix"
 app.add_middleware(
     CORSMiddleware,
     allow_origins=[
@@ -31,12 +33,14 @@ users = [
     {"id": 3, "name": "Charlie"}
 ]
 @app.get("/")
-def read_root():
+async def read_root():
     return {"message": "FastAPI backend is running"}
 
 @app.get("/video/render_info")
 async def send_render_info():
-    return {"info": "Works"}
+    print(render_progress)
+    print("hier")
+    return {"info": str(render_progress)}
 
 
 @app.get("/picture/{filename}")
@@ -147,8 +151,14 @@ async def receive_text(data: dict):
     values=await get_values(user_text)
     return values
 
-def give_render_value(val:str):
-    for i in range(0,10):
-     print(val)
+@app.post("/change-rendering-infos/{info}")
+async def give_render_value(data:dict):
+    print("a")
+    info=data.get(info)
+    
+    global render_progress
+    render_progress=info
+    return True
+    
 
 

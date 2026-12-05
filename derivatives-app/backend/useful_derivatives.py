@@ -1,5 +1,7 @@
 from manim import *
 import sympy as sp
+from main import give_render_value
+import requests 
 
 #Global variables
 final_coefficients=[]
@@ -11,9 +13,11 @@ turning_points=[]
 zeros_x_coords=[[],[],[]]
 
 
-class Derivatives(Scene):
     
+class Derivatives(Scene):
     def construct(self):
+        requests.post("http://localhost:8000//change-rendering-infos/","3",timeout=1)
+        give_render_value("3/25")
         #get User Input
         coefficients=[]
         powers=[]

@@ -206,6 +206,6 @@ def give_values(input):
     result={"functions":texts,"extreme_points":extreme_points,"turning_points":turning_points,"zeros":first_zeros}    
     return result    
 
-give_values("3x3+1")
+#give_values("3x3+1")
 
     
