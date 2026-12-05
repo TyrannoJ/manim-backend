@@ -83,11 +83,13 @@ async def render_picture(text):
 
 @app.post("/send-text-video")
 async def receive_text_video(data: dict):
-    await change_json_value("0/13")
+    
     user_text = data.get("text")
+    await change_json_value("0/13",user_text)
     print(user_text)
     finished=await render_video(user_text)
     return {"received": user_text, "length": len(user_text)}
+    
 
 async def render_video(text):
     subprocess.run(
@@ -150,10 +152,12 @@ async def receive_text(data: dict):
 async def give_render_value(data:dict):
     
     info=data["info"]
+    pos=data["function"]
     print()
     print("in")
+    print(pos)
     print(info)
-    await change_json_value(info)
+    await change_json_value(info,pos)
     # with open("rendering_infos.json", "r", encoding="utf-8") as f:
     #     data = json.load(f)          # file -> dict
     # data["info"] = info             # change or add a value
@@ -168,7 +172,7 @@ async def send_render_info(user_data:dict):
         function=user_data.get("out_text")
         with open("/home/julius/Desktop/manim-backend/derivatives-app/backend/rendering_infos.json", "r", encoding="utf-8") as f:
             data = json.load(f) 
-        output=data["info"]
+        output=data[function]
         print()
         print("out:")
         print(output)
@@ -178,10 +182,10 @@ async def send_render_info(user_data:dict):
         print("nooo")
         return {"info": "error"}
 
-async def change_json_value(val:str):
+async def change_json_value(val:str,pos:str):
     with open("rendering_infos.json", "r", encoding="utf-8") as f:
         data = json.load(f)          # file -> dict
-    data["info"] = val            # change or add a value
+    data[pos] = val            # change or add a value
     #del data["old_key"]              # remove a key
     with open("rendering_infos.json", "w", encoding="utf-8") as f:
         json.dump(data, f, indent=4)  # dict -> file

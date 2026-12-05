@@ -9,13 +9,14 @@ final_powers=[]
 null_points=[]
 extreme_points=[]
 turning_points=[]
-
+function_text=""
 zeros_x_coords=[[],[],[]]
 
 
     
 class Derivatives(Scene):
     def construct(self):
+        self.update_progress_value(0)
         #get User Input
         coefficients=[]
         powers=[]
@@ -25,6 +26,8 @@ class Derivatives(Scene):
         while accepted==False:
             accepted=True
             func=str(input())
+            global function_text
+            function_text=func
             #fu=func.split("+")
             fu=[""]
             #seperate equations
@@ -522,4 +525,5 @@ class Derivatives(Scene):
     
     def update_progress_value(self,number:int):
         output=str(number)+"/13"
-        r=requests.post("http://localhost:8000/change-rendering-infos/",json={"info":output},timeout=2)
+        print(function_text+"aaaaa")
+        r=requests.post("http://localhost:8000/change-rendering-infos/",json={"function":function_text,"info":output},timeout=2)
