@@ -16,7 +16,7 @@ zeros_x_coords=[[],[],[]]
     
 class Derivatives(Scene):
     def construct(self):
-        requests.post("http://localhost:8000//change-rendering-infos/","3",timeout=1)
+        
         give_render_value("3/25")
         #get User Input
         coefficients=[]

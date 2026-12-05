@@ -151,11 +151,11 @@ async def receive_text(data: dict):
     values=await get_values(user_text)
     return values
 
-@app.post("/change-rendering-infos/{info}")
+@app.post("/change-rendering-infos")
 async def give_render_value(data:dict):
     print("a")
-    info=data.get(info)
-    
+    info=data["info"]
+    print(info)
     global render_progress
     render_progress=info
     return True
