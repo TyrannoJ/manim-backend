@@ -83,7 +83,7 @@ async def render_picture(text):
 
 @app.post("/send-text-video")
 async def receive_text_video(data: dict):
-    
+    await change_json_value("0/13")
     user_text = data.get("text")
     print(user_text)
     finished=await render_video(user_text)
@@ -162,15 +162,17 @@ async def give_render_value(data:dict):
     #     json.dump(data, f, indent=4)  # dict -> file
     # return True
     
-@app.get("/video_render_info")
-async def send_render_info():
+@app.post("/video_render_info/")
+async def send_render_info(user_data:dict):
     try:
+        function=user_data.get("out_text")
         with open("/home/julius/Desktop/manim-backend/derivatives-app/backend/rendering_infos.json", "r", encoding="utf-8") as f:
             data = json.load(f) 
         output=data["info"]
         print()
         print("out:")
         print(output)
+        print(function)
         return {"info": str(output)}
     except:
         print("nooo")

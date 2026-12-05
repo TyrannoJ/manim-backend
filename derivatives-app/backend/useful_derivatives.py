@@ -291,7 +291,7 @@ class Derivatives(Scene):
                     ),
                 run_time=3
             )
-            self.update_progress_value(1)
+            self.update_progress_value((i*2)+1)
           
             
             self.play(
@@ -299,7 +299,7 @@ class Derivatives(Scene):
                 Write(zero_v_group),
                 run_time=2
             )
-            self.update_progress_value(2)
+            self.update_progress_value((i*2)+2)
             
             
         if len(null_points)<4:
@@ -319,7 +319,7 @@ class Derivatives(Scene):
             Write(title),
             run_time=3
         )
-        
+        self.update_progress_value(7)
         
         extremes=VGroup(
             *[Dot(ax.c2p(ex[0], ex[1]), color=colors[0]) for ex in extreme_points]
@@ -343,7 +343,7 @@ class Derivatives(Scene):
             Create(hiding_rects[2]),
             run_time=3
         )
-        self.update_progress_value(3+i)
+        self.update_progress_value(9)
         self.wait(2)
         tu=Typst("Turning Points").scale(0.7).to_corner(DR).shift(2.5*UP)
         self.play(
@@ -355,7 +355,7 @@ class Derivatives(Scene):
             Write(tu),
             run_time=3
         )
-        self.update_progress_value(6)
+        self.update_progress_value(10)
         #Turning Points
         
         
@@ -395,7 +395,7 @@ class Derivatives(Scene):
                 ReplacementTransform(VGroup(*null_points[2]),VGroup(*extremes_first_derivative)),
                 run_time=2
             )
-            self.update_progress_value(7)
+            self.update_progress_value(11)
             self.play(
                 Create(VGroup(*show_curves)),
                 Write(VGroup(*turning_labels)),
@@ -403,7 +403,7 @@ class Derivatives(Scene):
                 Create(hiding_rects[3]),
                 run_time=3
             )
-            self.update_progress_value(8)
+            self.update_progress_value(12)
             self.wait(3)
         else:
                     
@@ -422,7 +422,7 @@ class Derivatives(Scene):
                     
                     run_time=3
                 )
-                self.update_progress_value(9)
+                self.update_progress_value(13)
                 
             else:
                 pass
@@ -521,5 +521,5 @@ class Derivatives(Scene):
         return(points)
     
     def update_progress_value(self,number:int):
-        output=str(number)+"/9"
+        output=str(number)+"/13"
         r=requests.post("http://localhost:8000/change-rendering-infos/",json={"info":output},timeout=2)
