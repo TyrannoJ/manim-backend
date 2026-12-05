@@ -7,6 +7,7 @@ import subprocess
 import sys
 from pathlib import Path
 import derivative_values
+import json
 #uvicorn main:app --reload
 #uvicorn main:app --host 0.0.0.0 --port 8000
 #cloudflared tunnel --url http://localhost:8000
@@ -35,12 +36,6 @@ users = [
 @app.get("/")
 async def read_root():
     return {"message": "FastAPI backend is running"}
-
-@app.get("/video/render_info")
-async def send_render_info():
-    print(render_progress)
-    print("hier")
-    return {"info": str(render_progress)}
 
 
 @app.get("/picture/{filename}")
@@ -153,12 +148,39 @@ async def receive_text(data: dict):
 
 @app.post("/change-rendering-infos")
 async def give_render_value(data:dict):
-    print("a")
-    info=data["info"]
-    print(info)
-    global render_progress
-    render_progress=info
-    return True
     
+    info=data["info"]
+    print()
+    print("in")
+    print(info)
+    await change_json_value(info)
+    # with open("rendering_infos.json", "r", encoding="utf-8") as f:
+    #     data = json.load(f)          # file -> dict
+    # data["info"] = info             # change or add a value
+    # #del data["old_key"]              # remove a key
+    # with open("rendering_infos.json", "w", encoding="utf-8") as f:
+    #     json.dump(data, f, indent=4)  # dict -> file
+    # return True
+    
+@app.get("/video_render_info")
+async def send_render_info():
+    try:
+        with open("/home/julius/Desktop/manim-backend/derivatives-app/backend/rendering_infos.json", "r", encoding="utf-8") as f:
+            data = json.load(f) 
+        output=data["info"]
+        print()
+        print("out:")
+        print(output)
+        return {"info": str(output)}
+    except:
+        print("nooo")
+        return {"info": "error"}
 
-
+async def change_json_value(val:str):
+    with open("rendering_infos.json", "r", encoding="utf-8") as f:
+        data = json.load(f)          # file -> dict
+    data["info"] = val            # change or add a value
+    #del data["old_key"]              # remove a key
+    with open("rendering_infos.json", "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=4)  # dict -> file
+    return True
