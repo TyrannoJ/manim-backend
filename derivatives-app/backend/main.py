@@ -42,7 +42,7 @@ async def read_root():
 async def get_picture(filename: str):
     # Adjust path to your video folder
     #/home/julius/Desktop/manim-main/derivatives-app/backend/2x7
-    path = f"/home/julius/Desktop/manim-backend/derivatives-app/backend/video/{filename}/images/derivatives_simple/Derivatives_ManimCE_v0.22.0.png"
+    path = f"/home/julius/Desktop/manim-backend/derivatives-app/backend/video/{filename}/images/derivatives_simple/ function.png"
     #derivatives-app/backend/video/2x2/images/derivatives_simple/Derivatives_ManimCE_v0.22.0.png
     
     mime_type, _ = mimetypes.guess_type(path)
@@ -71,6 +71,7 @@ async def render_picture(text):
             "manim",
            "--media_dir","./video/"+str(text) ,
             "-qh",
+            "-o function",
             str("derivatives_simple.py"),
             "Derivatives",
         ],
