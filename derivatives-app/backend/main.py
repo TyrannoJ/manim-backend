@@ -116,7 +116,7 @@ async def get_video(filename: str):
     #/home/julius/Desktop/manim-main/derivatives-app/backend/2x7
     path = f"/home/julius/Desktop/manim-backend/derivatives-app/backend/video/{filename}/videos/useful_derivatives/1080p60/Derivatives.mp4"
     #derivatives-app/backend/video/2x2/images/derivatives_simple/Derivatives_ManimCE_v0.22.0.png
-    
+    await add_to_database()
     mime_type, _ = mimetypes.guess_type(path)
     return FileResponse(
         path,
@@ -191,3 +191,101 @@ async def change_json_value(val:str,pos:str):
     with open("rendering_infos.json", "w", encoding="utf-8") as f:
         json.dump(data, f, indent=4)  # dict -> file
     return True
+
+@app.post("/change-time-infos")
+async def give_time_value(data:dict):
+    render=data["render"]
+    time=data["time"]
+    start=data["start"]
+    render+=start
+    print()
+    print("in2")
+    print(render)
+    print(time)
+    await change_time_value(time,render)
+
+async def change_time_value(val:str,pos:str):
+    with open("time_infos.json", "r", encoding="utf-8") as f:
+        data = json.load(f)          # file -> dict
+    data[pos] = val        # change or add a value
+    print(pos[len(pos)-1])
+    print(pos[0:len(pos)-1])
+    if pos[len(pos)-1]=="e":
+        data[pos[0:len(pos)-1]]=data[pos]-data[pos[0:len(pos)-1]+"s"]
+    #del data["old_key"]              # remove a key
+    with open("time_infos.json", "w", encoding="utf-8") as f:
+        json.dump(data, f, indent=4)  # dict -> file
+    return True
+
+async def add_to_database():
+    result=[]
+    overall_time=0
+    with open("time_infos.json", "r", encoding="utf-8") as f:
+        data = json.load(f)    
+    for i in range(1,13):
+        print(i)
+        if i==8:
+            continue
+        if str(i) in data:
+            overall_time+=data[str(i)]
+            result.append(data[str(i)])
+        else:
+            print("incomplete list")
+            return True
+    result.append(overall_time)
+    with open("time_data.json", "r", encoding="utf-8") as f:
+        return_data = json.load(f)          # file -> dict
+    return_data.append(result)
+    if len(return_data)<100:
+        await make_average(return_data)
+    with open("time_data.json", "w", encoding="utf-8") as f:
+        json.dump(return_data, f, indent=4)  # dict -> file
+    return True
+
+async def make_average(data):
+    output=[]
+    for i in range(0,12):
+        current_total:float=0
+        for d in data:
+            current_total+=d[i]
+        average=current_total/float(len(data))
+        output.append(average)
+    output.append(average)
+    with open("average_time.json", "w", encoding="utf-8") as f:
+        json.dump(output, f, indent=4)  # dict -> file
+
+# "1": 5.911879301071167,
+# "2": 3.77992582321167,
+# "3": 7.113218784332275,
+# "4": 3.7570130825042725,
+# "5": 7.300840616226196,
+# "6": 4.172029972076416,
+# "7": 8.974829196929932,
+# "9": 7.70251989364624,
+# "10": 9.446556329727173,
+# "11": 4.315266847610474,
+# "12": 9.85194444656372
+
+# "1": 5.960581302642822,
+# "2": 4.026048421859741,
+# "3": 6.914341926574707,
+# "4": 4.143171787261963,
+# "5": 7.886761426925659,
+# "6": 4.362929105758667,
+# "7": 9.162120819091797,
+# "9": 7.576658487319946,
+# "10": 9.434610366821289,
+# "11": 4.097946882247925,
+# "12": 10.352030277252197
+
+# "1": 8.368755102157593,
+# "2": 5.260202884674072,
+# "3": 8.702301740646362,
+# "4": 3.8410439491271973,
+# "5": 10.602900981903076,
+# "6": 4.282012462615967,
+# "7": 11.864303350448608,
+# "9": 8.867712259292603,
+# "10": 12.534401416778564,
+# "11": 4.45425820350647,
+# "12": 12.261157989501953

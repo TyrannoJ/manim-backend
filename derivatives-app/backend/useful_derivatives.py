@@ -2,7 +2,7 @@ from manim import *
 import sympy as sp
 
 import requests 
-
+import time
 #Global variables
 final_coefficients=[]
 final_powers=[]
@@ -286,6 +286,7 @@ class Derivatives(Scene):
                     hiding_rects[1]
                 )
             #animate all of the above
+            self.update_time_value((i*2)+1,"s")
             self.play(
                 Create(VGroup(*cur)),
                 Transform(
@@ -295,14 +296,16 @@ class Derivatives(Scene):
                 run_time=3
             )
             self.update_progress_value((i*2)+1)
+            self.update_time_value((i*2)+1,"e")
           
-            
+            self.update_time_value((i*2)+2,"s")
             self.play(
                 Create(points),
                 Write(zero_v_group),
                 run_time=2
             )
             self.update_progress_value((i*2)+2)
+            self.update_time_value((i*2)+2,"e")
             
             
         if len(null_points)<4:
@@ -314,6 +317,7 @@ class Derivatives(Scene):
         title=Typst("Extreme Points").scale(0.7).to_corner(UR)
 
         self.wait(2)
+        self.update_time_value(7,"s")
         self.play(
             FadeOut(VGroup(*curves[2])),
             FadeOut(texts[2]),
@@ -323,6 +327,7 @@ class Derivatives(Scene):
             run_time=3
         )
         self.update_progress_value(7)
+        self.update_time_value(7,"e")
         
         extremes=VGroup(
             *[Dot(ax.c2p(ex[0], ex[1]), color=colors[0]) for ex in extreme_points]
@@ -336,6 +341,7 @@ class Derivatives(Scene):
         hiding_rects[2].align_to(extreme_labels,DOWN).set_z_index(-1)
         
         null_points_v_group=VGroup(*null_points[1])
+        self.update_time_value(9,"s")
         self.play(
             Write(VGroup(*extreme_labels)),
             *[
@@ -347,8 +353,10 @@ class Derivatives(Scene):
             run_time=3
         )
         self.update_progress_value(9)
+        self.update_time_value(9,"e")
         self.wait(2)
         tu=Typst("Turning Points").scale(0.7).to_corner(DR).shift(2.5*UP)
+        self.update_time_value(10,"s")
         self.play(
             
             FadeIn(VGroup(*curves[2])),
@@ -359,6 +367,7 @@ class Derivatives(Scene):
             run_time=3
         )
         self.update_progress_value(10)
+        self.update_time_value(10,"e")
         #Turning Points
         
         
@@ -394,11 +403,14 @@ class Derivatives(Scene):
                 col=PURPLE
             cur=ax.plot(lambda x:self.final_function(x,final_coefficients[0],final_powers[0]),color=col,x_range=(turning_points[len(turning_points)-1][0],x_val)).set_z_index(-2)
             show_curves.append(cur)
+            self.update_time_value(11,"s")
             self.play(
                 ReplacementTransform(VGroup(*null_points[2]),VGroup(*extremes_first_derivative)),
                 run_time=2
             )
             self.update_progress_value(11)
+            self.update_time_value(11,"e")
+            self.update_time_value(12,"s")
             self.play(
                 Create(VGroup(*show_curves)),
                 Write(VGroup(*turning_labels)),
@@ -407,6 +419,7 @@ class Derivatives(Scene):
                 run_time=3
             )
             self.update_progress_value(12)
+            self.update_time_value(12,"e")
             self.wait(3)
         else:
                     
@@ -420,12 +433,14 @@ class Derivatives(Scene):
                   
                 cur=ax.plot(lambda x:self.final_function(x,final_coefficients[0],final_powers[0]),color=col,x_range=(-x_val,x_val)).set_z_index(-2)
                 show_curves.append(cur)
+                self.update_time_value(13,"s")
                 self.play(
                     Create(VGroup(*show_curves)),
                     
                     run_time=3
                 )
                 self.update_progress_value(13)
+                self.update_time_value(13,"e")
                 
             else:
                 pass
@@ -527,3 +542,9 @@ class Derivatives(Scene):
         output=str(number)+"/13"
         print(function_text+"aaaaa")
         r=requests.post("http://localhost:8000/change-rendering-infos/",json={"function":function_text,"info":output},timeout=2)
+
+    def update_time_value(self,number:int,beginning):
+            output=str(number)
+            print(function_text+"bbbbb")
+            ti=time.time()
+            r=requests.post("http://localhost:8000/change-time-infos/",json={"render":output,"time":ti,"start":beginning},timeout=2)
