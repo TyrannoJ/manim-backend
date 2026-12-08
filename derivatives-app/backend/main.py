@@ -223,7 +223,7 @@ async def add_to_database():
     with open("time_infos.json", "r", encoding="utf-8") as f:
         data = json.load(f)    
     for i in range(1,13):
-        print(i)
+        
         if i==8:
             continue
         if str(i) in data:
@@ -236,7 +236,7 @@ async def add_to_database():
     with open("time_data.json", "r", encoding="utf-8") as f:
         return_data = json.load(f)          # file -> dict
     return_data.append(result)
-    if len(return_data)<100:
+    if len(return_data)<200:
         await make_average(return_data)
     with open("time_data.json", "w", encoding="utf-8") as f:
         json.dump(return_data, f, indent=4)  # dict -> file
@@ -246,11 +246,16 @@ async def make_average(data):
     output=[]
     for i in range(0,12):
         current_total:float=0
+        subtracted=0
         for d in data:
+            if d[i]<1.5 or(i==11 and d[i]<30):
+                subtracted+=1
+                continue
             current_total+=d[i]
-        average=current_total/float(len(data))
+        average=current_total/float(len(data)-subtracted)
         output.append(average)
-    output.append(average)
+    
+    print(output)
     with open("average_time.json", "w", encoding="utf-8") as f:
         json.dump(output, f, indent=4)  # dict -> file
 
