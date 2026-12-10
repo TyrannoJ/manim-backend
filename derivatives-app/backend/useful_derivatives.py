@@ -341,7 +341,7 @@ class Derivatives(Scene):
         hiding_rects[2].align_to(extreme_labels,DOWN).set_z_index(-1)
         
         null_points_v_group=VGroup(*null_points[1])
-        self.update_time_value(9,"s")
+        self.update_time_value(8,"s")
         self.play(
             Write(VGroup(*extreme_labels)),
             *[
@@ -352,11 +352,11 @@ class Derivatives(Scene):
             Create(hiding_rects[2]),
             run_time=3
         )
-        self.update_progress_value(9)
-        self.update_time_value(9,"e")
+        self.update_progress_value(8)
+        self.update_time_value(8,"e")
         self.wait(2)
         tu=Typst("Turning Points").scale(0.7).to_corner(DR).shift(2.5*UP)
-        self.update_time_value(10,"s")
+        self.update_time_value(9,"s")
         self.play(
             
             FadeIn(VGroup(*curves[2])),
@@ -366,8 +366,8 @@ class Derivatives(Scene):
             Write(tu),
             run_time=3
         )
-        self.update_progress_value(10)
-        self.update_time_value(10,"e")
+        self.update_progress_value(9)
+        self.update_time_value(9,"e")
         #Turning Points
         
         
@@ -403,14 +403,14 @@ class Derivatives(Scene):
                 col=PURPLE
             cur=ax.plot(lambda x:self.final_function(x,final_coefficients[0],final_powers[0]),color=col,x_range=(turning_points[len(turning_points)-1][0],x_val)).set_z_index(-2)
             show_curves.append(cur)
-            self.update_time_value(11,"s")
+            self.update_time_value(10,"s")
             self.play(
                 ReplacementTransform(VGroup(*null_points[2]),VGroup(*extremes_first_derivative)),
                 run_time=2
             )
-            self.update_progress_value(11)
-            self.update_time_value(11,"e")
-            self.update_time_value(12,"s")
+            self.update_progress_value(10)
+            self.update_time_value(10,"e")
+            self.update_time_value(11,"s")
             self.play(
                 Create(VGroup(*show_curves)),
                 Write(VGroup(*turning_labels)),
@@ -418,8 +418,8 @@ class Derivatives(Scene):
                 Create(hiding_rects[3]),
                 run_time=3
             )
-            self.update_progress_value(12)
-            self.update_time_value(12,"e")
+            self.update_progress_value(11)
+            self.update_time_value(11,"e")
             self.wait(3)
         else:
                     
@@ -433,14 +433,14 @@ class Derivatives(Scene):
                   
                 cur=ax.plot(lambda x:self.final_function(x,final_coefficients[0],final_powers[0]),color=col,x_range=(-x_val,x_val)).set_z_index(-2)
                 show_curves.append(cur)
-                self.update_time_value(13,"s")
+                self.update_time_value(12,"s")
                 self.play(
                     Create(VGroup(*show_curves)),
                     
                     run_time=3
                 )
-                self.update_progress_value(13)
-                self.update_time_value(13,"e")
+                self.update_progress_value(12)
+                self.update_time_value(12,"e")
                 
             else:
                 pass
@@ -539,12 +539,12 @@ class Derivatives(Scene):
         return(points)
     
     def update_progress_value(self,number:int):
-        output=str(number)+"/13"
+        output=str(number)+"/12"
         print(function_text+"aaaaa")
         r=requests.post("http://localhost:8000/change-rendering-infos/",json={"function":function_text,"info":output},timeout=2)
 
     def update_time_value(self,number:int,beginning):
-            output=str(number)
-            print(function_text+"bbbbb")
-            ti=time.time()
-            r=requests.post("http://localhost:8000/change-time-infos/",json={"render":output,"time":ti,"start":beginning},timeout=2)
+        output=str(number)
+        print(function_text+"bbbbb")
+        ti=time.time()
+        r=requests.post("http://localhost:8000/change-time-infos/",json={"render":output,"time":ti,"start":beginning},timeout=2)

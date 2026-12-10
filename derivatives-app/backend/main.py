@@ -86,7 +86,7 @@ async def render_picture(text):
 async def receive_text_video(data: dict):
     
     user_text = data.get("text")
-    await change_json_value("0/13",user_text)
+    await change_json_value("0/12",user_text)
     print(user_text)
     finished=await render_video(user_text)
     return {"received": user_text, "length": len(user_text)}
@@ -173,12 +173,28 @@ async def send_render_info(user_data:dict):
         function=user_data.get("out_text")
         with open("/home/julius/Desktop/manim-backend/derivatives-app/backend/rendering_infos.json", "r", encoding="utf-8") as f:
             data = json.load(f) 
+        with open("/home/julius/Desktop/manim-backend/derivatives-app/backend/average_time.json", "r", encoding="utf-8") as f:
+            average_data = json.load(f) 
+        
         output=data[function]
+        val=0
+        if output[1]=="/":
+            val=int(output[0])
+        else:
+            val=int(output[0:2])
+        
+        avg_time=average_data[val]
+        if val==12 or val==11:
+            avg_time=5
+        
         print()
+        
         print("out:")
+        print(avg_time)
+        
         print(output)
         print(function)
-        return {"info": str(output)}
+        return {"info": str(output),"time":str(avg_time)}
     except:
         print("nooo")
         return {"info": "error"}
@@ -223,9 +239,6 @@ async def add_to_database():
     with open("time_infos.json", "r", encoding="utf-8") as f:
         data = json.load(f)    
     for i in range(1,13):
-        
-        if i==8:
-            continue
         if str(i) in data:
             overall_time+=data[str(i)]
             result.append(data[str(i)])
