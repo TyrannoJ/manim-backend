@@ -28,11 +28,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-users = [
-    {"id": 1, "name": "Alice"},
-    {"id": 2, "name": "Bob"},
-    {"id": 3, "name": "Charlie"}
-]
+
 @app.get("/")
 async def read_root():
     return {"message": "FastAPI backend is running"}
@@ -169,6 +165,9 @@ async def give_render_value(data:dict):
     
 @app.post("/video_render_info/")
 async def send_render_info(user_data:dict):
+    print()
+        
+    print("out:")
     try:
         function=user_data.get("out_text")
         with open("/home/julius/Desktop/manim-backend/derivatives-app/backend/rendering_infos.json", "r", encoding="utf-8") as f:
@@ -177,27 +176,27 @@ async def send_render_info(user_data:dict):
             average_data = json.load(f) 
         
         output=data[function]
+        print(output)
         val=0
         if output[1]=="/":
             val=int(output[0])
         else:
             val=int(output[0:2])
         
-        avg_time=average_data[val]
+        
         if val==12 or val==11:
             avg_time=5
+        else:
+            avg_time=average_data[1][val] #1 means max values, 0 means avg. values
         
-        print()
-        
-        print("out:")
         print(avg_time)
         
-        print(output)
+        
         print(function)
         return {"info": str(output),"time":str(avg_time)}
     except:
         print("nooo")
-        return {"info": "error"}
+        return {"info": "0","time":"0"}
 
 async def change_json_value(val:str,pos:str):
     with open("rendering_infos.json", "r", encoding="utf-8") as f:
@@ -256,21 +255,28 @@ async def add_to_database():
     return True
 
 async def make_average(data):
+    total_output=[]
     output=[]
+    output2=[]
     for i in range(0,12):
         current_total:float=0
         subtracted=0
+        maximum=0
         for d in data:
             if d[i]<1.5 or(i==11 and d[i]<30):
                 subtracted+=1
                 continue
             current_total+=d[i]
+            if d[i]>maximum:
+                maximum=d[i]
         average=current_total/float(len(data)-subtracted)
         output.append(average)
-    
+        output2.append(maximum)
+    total_output.append(output)
+    total_output.append(output2)
     print(output)
     with open("average_time.json", "w", encoding="utf-8") as f:
-        json.dump(output, f, indent=4)  # dict -> file
+        json.dump(total_output, f, indent=4)  # dict -> file
 
 # "1": 5.911879301071167,
 # "2": 3.77992582321167,

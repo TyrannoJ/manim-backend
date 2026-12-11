@@ -17,6 +17,7 @@ zeros_x_coords=[[],[],[]]
 class Derivatives(Scene):
     def construct(self):
         self.update_progress_value(0)
+        self.update_time_value(1,"s")
         #get User Input
         coefficients=[]
         powers=[]
@@ -176,7 +177,8 @@ class Derivatives(Scene):
         tects=VGroup()
         final_ranges=[]
         for i in range(0,3): # Draw Functions and Zeros (goes through all three functions)
-            
+            if i !=0:
+                self.update_time_value((i*2)+1,"s")
 
             coefficients=final_coefficients[i]
             powers=final_powers[i]
@@ -286,7 +288,7 @@ class Derivatives(Scene):
                     hiding_rects[1]
                 )
             #animate all of the above
-            self.update_time_value((i*2)+1,"s")
+            
             self.play(
                 Create(VGroup(*cur)),
                 Transform(
