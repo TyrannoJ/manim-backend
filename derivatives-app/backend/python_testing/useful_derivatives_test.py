@@ -26,7 +26,7 @@ class Derivatives(Scene):
         accepted=False
         while accepted==False:
             accepted=True
-            func="x"
+            func="2x2"
             global function_text
             function_text=func
             #fu=func.split("+")
@@ -217,11 +217,19 @@ class Derivatives(Scene):
                 text=rf"f'(x)="
             elif i==2:
                 text=rf"f''(x)="
-            for j,co in enumerate(zip(coefficients,powers)):
+            function_sorter=[]
+            for co,po in zip(coefficients,powers):
+                function_sorter.append([co,po])
+            function_sorter.sort(key=lambda x:x[1],reverse=True)
+            for j,co in enumerate(function_sorter):
                 if j==0 or str(co[0])[0]=="-" or co[1]<0:
                     pass
+                elif co[0]==0:
+                    continue
                 else:
                     text+="+"
+                if co[0].is_integer():
+                    co[0]=int(co[0])
                 if co[1]==0:
                     text=text+rf"{co[0]}"
                 elif co[1]==1:
