@@ -1,6 +1,6 @@
 from manim import *
 import sympy as sp
-import general_derivatives as gd
+import general_derivatives_test as gd
 import requests 
 import time
 #Global variables
@@ -182,8 +182,8 @@ class Derivatives(Scene):
         self.add(ze)
         texts.append(tex)
         for i in range(0,3): # Draw Functions and Zeros (goes through all three functions)
-            # if i !=0:
-            #     self.update_time_value((i*2)+1,"s")
+            if i !=0:
+                self.update_time_value((i*2)+1,"s")
 
             # coefficients=final_coefficients[i]
             # powers=final_powers[i]
