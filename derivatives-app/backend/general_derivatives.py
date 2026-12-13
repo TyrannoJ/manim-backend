@@ -18,7 +18,7 @@ def get_input():
     while accepted==False:
         accepted=True
         func=str(input())
-        global function_text
+        
         function_text=func
         #fu=func.split("+")
         fu=[""]
@@ -67,7 +67,7 @@ def get_input():
             except:
                 accepted=False
                 print("Invalid Input")
-    return coefficients,powers
+    return coefficients,powers,function_text
 
 def create_functions(coefficients,powers):
     #calculate all important values

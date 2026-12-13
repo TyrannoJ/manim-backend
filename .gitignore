@@ -1,11 +1,12 @@
 *.svg
 *.typ
 *.png
-#*.mp4
+*.mp4
 *.txt
 *.pyc
 /derivatives-app/backend/video/
 /derivatives-app/backend/python_testing/media
 /derivatives-app/backend/__pycache__
 /derivatives-app/backend/python_testing/__pycache__
+
 

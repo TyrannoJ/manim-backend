@@ -96,7 +96,7 @@ async def render_video(text):
             "manim",
            "--media_dir","./video/"+str(text) ,
             "-qh",
-            str("useful_derivatives.py"),
+            str("useful_derivatives.py"), 
             "Derivatives",
         ],
         input=f"{text}\n",
