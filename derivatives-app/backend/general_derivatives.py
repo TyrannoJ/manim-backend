@@ -65,8 +65,12 @@ def get_input():
                 coefficients.append(float(coefficient))
                 powers.append(int(power))
             except:
-                accepted=False
+                #accepted=False
                 print("Invalid Input")
+    if coefficients==[]:
+        coefficients=[1]
+    if powers==[]:
+        powers=[1]
     return coefficients,powers,function_text
 
 def create_functions(coefficients,powers):
@@ -94,6 +98,8 @@ def create_functions(coefficients,powers):
     
 def make_derivative(co,pow):
     co=round(co*pow,3)
+    if abs(co)==0.0:
+        co=0.0
     if pow >0:
         pow-=1
     return co,pow
@@ -318,6 +324,7 @@ def draw_graph(i,ranges,cur,ax,final_ranges,coefficients,powers,colors,curves,te
     for co,po in zip(coefficients,powers):
         function_sorter.append([co,po])
     function_sorter.sort(key=lambda x:x[1],reverse=True)
+    print(function_sorter)
     for j,co in enumerate(function_sorter):
         if j==0 or str(co[0])[0]=="-" or co[1]<0:
             pass
