@@ -54,12 +54,14 @@ async def get_picture(filename: str):
 async def receive_text(data: dict):
     
     user_text = data.get("text")
+    user_min=data.get("min")
+    user_max=data.get("max")
     print(user_text)
-    finished=await render_picture(user_text)
+    finished=await render_picture(user_text,user_min,user_max)
     return {"received": user_text, "length": len(user_text)}
 
 
-async def render_picture(text):
+async def render_picture(text,min,max):
     subprocess.run(
         [
             sys.executable,
@@ -71,7 +73,7 @@ async def render_picture(text):
             str("derivatives_simple.py"),
             "Derivatives",
         ],
-        input=f"{text}\n",
+        input=f"{text}\n{min}\n{max}\n",
         text=True,
         check=True,
     )
@@ -82,13 +84,15 @@ async def render_picture(text):
 async def receive_text_video(data: dict):
     
     user_text = data.get("text")
+    user_min=data.get("min")
+    user_max=data.get("max")
     await change_json_value("0/12",user_text)
     print(user_text)
-    finished=await render_video(user_text)
+    finished=await render_video(user_text,user_min,user_max)
     return {"received": user_text, "length": len(user_text)}
     
 
-async def render_video(text):
+async def render_video(text,min,max):
     subprocess.run(
         [
             sys.executable,
@@ -99,7 +103,7 @@ async def render_video(text):
             str("useful_derivatives.py"), 
             "Derivatives",
         ],
-        input=f"{text}\n",
+        input=f"{text}\n{min}\n{max}\n",
         text=True,
         check=True,
     )

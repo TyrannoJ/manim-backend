@@ -13,7 +13,7 @@ zeros_x_coords=[[],[],[]]
 class Derivatives(Scene):
     
     def construct(self):
-        coefficients,powers,function_text=gd.get_input()
+        coefficients,powers,function_text,min,max=gd.get_input()
                     
                 
         
@@ -24,7 +24,7 @@ class Derivatives(Scene):
         # print(extreme_points)
         # print(turning_points)
         
-        x_val,y_val,x_step,y_step,ax=gd.size_axes()
+        x_val,y_val,x_step,y_step,ax,x_val2,y_val2=gd.size_axes(min,max)
 
         
         # define a bunch of starting variables
@@ -34,7 +34,7 @@ class Derivatives(Scene):
         self.add(ze)
         for i in range(0,3): # Draw Functions and Zeros (goes through all three functions)
            
-            coefficients,powers,op,ranges,cur=gd.find_ranges(i,x_val,y_val)
+            coefficients,powers,op,ranges,cur=gd.find_ranges(i,x_val,y_val,x_val2,y_val2)
 
             cur,final_ranges,curves,tec,tects,hiding_rects=gd.draw_graph(i,ranges,cur,ax,final_ranges,coefficients,powers,colors,curves,texts,op,tects,longest_widths,hiding_rects)
           
@@ -57,7 +57,7 @@ class Derivatives(Scene):
       
         hiding_rects,turns,turning_labels=gd.show_turns(hiding_rects,colors,ax)
       
-        show_curves=gd.show_curvature(ax,x_val)
+        show_curves=gd.show_curvature(ax,x_val,x_val2)
      
         self.add(
             title,

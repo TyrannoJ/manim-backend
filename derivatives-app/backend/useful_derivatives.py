@@ -20,14 +20,14 @@ class Derivatives(Scene):
         self.update_time_value(1,"s")
        
         global function_text
-        coefficients,powers,function_text=gd.get_input()
+        coefficients,powers,function_text,min,max=gd.get_input()
 
         #create axes
 
        
         final_coefficients,final_powers,null_points,extreme_points,turning_points,zeros_x_coords=gd.create_functions(coefficients,powers)
 
-        x_val,y_val,x_step,y_step,ax=gd.size_axes()
+        x_val,y_val,x_step,y_step,ax,x_val2,y_val2=gd.size_axes(min,max)
         # define a bunch of starting variables
         self.add(ax)
        
@@ -42,7 +42,7 @@ class Derivatives(Scene):
             if i !=0:
                 self.update_time_value((i*2)+1,"s")
 
-            coefficients,powers,op,ranges,cur=gd.find_ranges(i,x_val,y_val)
+            coefficients,powers,op,ranges,cur=gd.find_ranges(i,x_val,y_val,x_val2,y_val2)
          
             cur,final_ranges,curves,tec,tects,hiding_rects=gd.draw_graph(i,ranges,cur,ax,final_ranges,coefficients,powers,colors,curves,texts,op,tects,longest_widths,hiding_rects)
           
@@ -140,7 +140,7 @@ class Derivatives(Scene):
         show_curves=[]
         extremes_first_derivative=[]
         #create graphs to show curvature
-        show_curves=gd.show_curvature(ax,x_val)
+        show_curves=gd.show_curvature(ax,x_val,x_val2)
        
         if turning_points != []:
             self.update_time_value(10,"s")

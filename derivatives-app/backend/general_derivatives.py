@@ -1,7 +1,7 @@
 import sympy as sp
 import numpy as np
 from manim import *
-
+import math
 final_coefficients=[]
 final_powers=[]
 null_points=[]
@@ -18,7 +18,10 @@ def get_input():
     while accepted==False:
         accepted=True
         func=str(input())
-        
+        min=int(input())
+        max=int(input())
+        print(min)
+        print(max)
         function_text=func
         #fu=func.split("+")
         fu=[""]
@@ -71,7 +74,7 @@ def get_input():
         coefficients=[1]
     if powers==[]:
         powers=[1]
-    return coefficients,powers,function_text
+    return coefficients,powers,function_text,min,max
 
 def create_functions(coefficients,powers):
     #calculate all important values
@@ -177,68 +180,104 @@ def zero_points(co,po,iteration):
     return(points)
 
 
-def size_axes():
-    highest_x_value=0
-    lowest_x_value=0
-    for ze in zeros_x_coords:
-        for z in ze:
-            if z>highest_x_value:
-                highest_x_value=z
-            if z<lowest_x_value:
-                lowest_x_value=z
-    highest_y_value=0
-    lowest_y_value=0
-    for ex in extreme_points:
-        if ex[1]>highest_y_value:
-            highest_y_value=ex[1]
-        if ex[1]<lowest_y_value:
-            lowest_y_value=ex[1]
-    for tu in turning_points:
-        if tu[1]>highest_y_value:
-            highest_y_value=tu[1]
-        if tu[1]<lowest_y_value:
-            lowest_y_value=tu[1]
-    
-    for i,(co,po) in enumerate(zip(final_coefficients,final_powers)):
-        if i !=3:
-            y=final_function(0,co,po)
-            if y<lowest_y_value:
-                lowest_y_value=y
+def size_axes(min_val,max_val):
+
+    if max_val==-1 and min_val==-1:
+        highest_x_value=0
+        lowest_x_value=0
+        for ze in zeros_x_coords:
+            for z in ze:
+                if z>highest_x_value:
+                    highest_x_value=z
+                if z<lowest_x_value:
+                    lowest_x_value=z
+        highest_y_value=0
+        lowest_y_value=0
+        for ex in extreme_points:
+            if ex[1]>highest_y_value:
+                highest_y_value=ex[1]
+            if ex[1]<lowest_y_value:
+                lowest_y_value=ex[1]
+        for tu in turning_points:
+            if tu[1]>highest_y_value:
+                highest_y_value=tu[1]
+            if tu[1]<lowest_y_value:
+                lowest_y_value=tu[1]
+        
+        for i,(co,po) in enumerate(zip(final_coefficients,final_powers)):
+            if i !=3:
+                y=final_function(0,co,po)
+                if y<lowest_y_value:
+                    lowest_y_value=y
+                if y>highest_y_value:
+                    highest_y_value=y
+
+        #create axes
+        
+        x_val=1.5*max(highest_x_value,abs(lowest_x_value))
+        y_val=2*max(highest_y_value,abs(lowest_y_value))
+        
+        
+        if 0>x_val>-1:
+            x_val=-1
+        elif 1>x_val>0:
+            x_val=1
+        if 0>y_val>-1:
+            y_val=-1
+        elif 1>y_val>0:
+            y_val=1
+        
+        x_val=round(x_val,2)
+        y_val=round(y_val,2)
+        
+        if x_val==0:
+            x_val=5
+        if y_val==0:
+            y_val=5
+        x_val2=-x_val
+        if y_val>0:
+            y_val2=-y_val
+        else:
+            y_val2=y_val
+            y_val=abs(y_val)
+        x_step=round(x_val/4,2)
+        if x_step==0:
+            x_step=1
+        y_step=round(y_val/4,2)
+        if y_step==0:
+            y_step=1
+        x_size=13
+        y_size=7
+    else:
+        x_val=max_val
+        x_val2=min_val
+        highest_y_value=-math.inf
+        lowest_y_value=math.inf
+        for x in np.arange(float(x_val2),float(x_val),0.1):
+            y=final_function(x,final_coefficients[0],final_powers[0])
             if y>highest_y_value:
                 highest_y_value=y
-
-    #create axes
-    
-    x_val=1.5*max(highest_x_value,abs(lowest_x_value))
-    y_val=2*max(highest_y_value,abs(lowest_y_value))
-    
-    
-    if 0>x_val>-1:
-        x_val=-1
-    elif 1>x_val>0:
-        x_val=1
-    if 0>y_val>-1:
-        y_val=-1
-    elif 1>y_val>0:
-        y_val=1
-    
-    x_val=round(x_val)
-    y_val=round(y_val)
-    if x_val==0:
-        x_val=5
-    if y_val==0:
-        y_val=5
-    x_step=round(x_val/4)
-    if x_step==0:
-        x_step=1
-    y_step=round(y_val/4)
-    if y_step==0:
-        y_step=1
+            if y<lowest_y_value:
+                lowest_y_value=y
+        y_val=round(highest_y_value,2)
+        y_val2=round(lowest_y_value,2)
+        if y_val2==y_val:
+            y_val+=1
+        x_step=round((abs(x_val)+abs(x_val2))/8,2)
+        if x_step==0:
+            x_step=1
+        y_step=round((abs(y_val)+abs(y_val2))/8,2)
+        if y_step==0:
+            y_step=1
+        print(y_val)
+        print(y_val2)
+        x_size=12
+        y_size=6
     ax=Axes(
-        (-x_val,x_val,x_step),
-        (-y_val,y_val,y_step),
-        13,
-        7,
+        (x_val2,x_val,x_step),
+        (y_val2,y_val,y_step),
+        x_size,
+        y_size,
         
         x_axis_config={
             "include_numbers": True,
@@ -254,7 +293,7 @@ def size_axes():
             
         },
             ).set_z_index(-3)
-    return x_val,y_val,x_step,y_step,ax
+    return x_val,y_val,x_step,y_step,ax,x_val2,y_val2
 
 def starting_variables():
     
@@ -277,7 +316,7 @@ def starting_variables():
     final_ranges=[]
     return curves,colors,texts,zeros,hiding_rects,longest_widths,tects,final_ranges,ze
 
-def find_ranges(i,x_val,y_val):
+def find_ranges(i,x_val,y_val,x_val2,y_val2):
     coefficients=final_coefficients[i]
     powers=final_powers[i]
     if i==0:
@@ -287,11 +326,11 @@ def find_ranges(i,x_val,y_val):
     
     ranges=[]
     in_frame=False
-    current_lower_boundary=round(-x_val)
+    current_lower_boundary=round(x_val2)
     current_upper_boundary=round(x_val)
     cur=[]
     #find ranges where the functions is in the visible range
-    for x in np.arange(float(-x_val),float(x_val),0.1):
+    for x in np.arange(float(x_val2),float(x_val),0.1):
                     
         if abs(final_function(x,coefficients,powers))<abs(y_val):
             if not in_frame:
@@ -433,7 +472,7 @@ def show_turns(hiding_rects,colors,ax):
     hiding_rects[3].align_to(turning_labels,DOWN).set_z_index(-1)
     return hiding_rects,turns,turning_labels
 
-def show_curvature(ax,x_val):
+def show_curvature(ax,x_val,x_val2):
     show_curves=[]
     for i in range(0,len(turning_points)):
         
@@ -442,7 +481,7 @@ def show_curvature(ax,x_val):
         else:
             col=PURPLE
         if i==0:
-            cur=ax.plot(lambda x:final_function(x,final_coefficients[0],final_powers[0]),color=col,x_range=(-x_val,turning_points[i][0])).set_z_index(-2)
+            cur=ax.plot(lambda x:final_function(x,final_coefficients[0],final_powers[0]),color=col,x_range=(x_val2,turning_points[i][0])).set_z_index(-2)
         else:
             cur=ax.plot(lambda x:final_function(x,final_coefficients[0],final_powers[0]),color=col,x_range=(turning_points[i-1][0],turning_points[i][0])).set_z_index(-2)
         show_curves.append(cur)
@@ -464,7 +503,7 @@ def show_curvature(ax,x_val):
             else:
                 col=PURPLE
                 
-            cur=ax.plot(lambda x:final_function(x,final_coefficients[0],final_powers[0]),color=col,x_range=(-x_val,x_val))#.set_z_index(-2)
+            cur=ax.plot(lambda x:final_function(x,final_coefficients[0],final_powers[0]),color=col,x_range=(x_val2,x_val))#.set_z_index(-2)
             show_curves.append(cur)
         else:
             pass
