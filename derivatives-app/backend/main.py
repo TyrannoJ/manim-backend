@@ -8,6 +8,7 @@ import sys
 from pathlib import Path
 import derivative_values
 import json
+import general_derivatives as gd
 #uvicorn main:app --reload
 #uvicorn main:app --host 0.0.0.0 --port 8000
 #cloudflared tunnel --url http://localhost:8000
@@ -57,8 +58,12 @@ async def receive_text(data: dict):
     user_min=data.get("min")
     user_max=data.get("max")
     print(user_text)
-    finished=await render_picture(user_text,user_min,user_max)
-    return {"received": user_text, "length": len(user_text)}
+    if gd.check_input(user_text):
+        finished=await render_picture(user_text,user_min,user_max)
+        accepted=True
+    else:
+        accepted=False
+    return {"received": user_text, "length": len(user_text),"accepted":accepted}
 
 
 async def render_picture(text,min,max):
@@ -86,10 +91,14 @@ async def receive_text_video(data: dict):
     user_text = data.get("text")
     user_min=data.get("min")
     user_max=data.get("max")
-    await change_json_value("0/12",user_text)
-    print(user_text)
-    finished=await render_video(user_text,user_min,user_max)
-    return {"received": user_text, "length": len(user_text)}
+    if gd.check_input(user_text):
+        await change_json_value("0/12",user_text)
+        print(user_text)
+        finished=await render_video(user_text,user_min,user_max)
+        accepted=True
+    else:
+        accepted=False
+    return {"received": user_text, "length": len(user_text),"accepted":accepted}
     
 
 async def render_video(text,min,max):

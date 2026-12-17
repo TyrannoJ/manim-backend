@@ -10,6 +10,71 @@ turning_points=[]
 
 zeros_x_coords=[[],[],[]]
 
+def check_input(func):
+    coefficients=[]
+    powers=[]
+    
+    
+    accepted=True
+    
+    
+    #fu=func.split("+")
+    fu=[""]
+    #seperate equations
+    element=0 
+    for i,f in enumerate(func):
+        if f != "+" and f != "-":
+
+            fu[element]+=f
+        else:
+            if f=="+":
+                element+=1
+                fu.append("")
+            elif f=="-":
+                
+                if i !=0:
+                    element+=1
+                    fu.append("")
+                fu[element]+="-"
+                
+    
+    print("check")
+    for f in fu:
+        for a in f:
+            if not ( 47<ord(a)<58 or a=="-" or a=="." or a=="x" ):
+                accepted=False
+    for f in fu: #make equations to numbers
+        has_x=False
+        coefficient=""
+        power=""
+        for a in f:
+            
+            if 47<ord(a)<58 or a=="-" or a==".":
+                if has_x != True:
+                    coefficient=coefficient+a
+                else:
+                    power=power+a
+            else:
+                has_x=True
+        
+        try:
+            if coefficient=="":
+                coefficient="1"
+            if coefficient=="-":
+                coefficient="-1"
+            if has_x==False:
+                power=0
+            if power=="":
+                power=1
+            coefficients.append(float(coefficient))
+            powers.append(int(power))
+        except:
+            accepted=False
+            print("Invalid Input")
+    print(coefficients)
+    print(powers)
+
+    return accepted
 
 def get_input():
     coefficients=[]
