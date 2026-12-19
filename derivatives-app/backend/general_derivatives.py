@@ -332,9 +332,17 @@ def size_axes(min_val,max_val):
             y_val2=y_val
             y_val=abs(y_val)
         x_step=round(x_val/4,2)
+        if x_step>0.1:
+            x_step=round(x_step,1)
+        if x_step >0.5:
+            x_step=round(x_step)
         if x_step==0:
             x_step=1
         y_step=round(y_val/4,2)
+        if y_step>0.1:
+            y_step=round(y_step,1)
+        if y_step >0.5:
+            y_step=round(y_step)
         if y_step==0:
             y_step=1
         x_size=13
