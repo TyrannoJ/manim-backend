@@ -39,9 +39,16 @@ async def read_root():
 async def get_picture(filename: str):
     # Adjust path to your video folder
     #/home/julius/Desktop/manim-main/derivatives-app/backend/2x7
-    path = f"/home/julius/Desktop/manim-backend/derivatives-app/backend/video/{filename}/images/derivatives_simple/ function.png"
+    real_filename=""
+    for f in filename:
+        if f=="|":
+            real_filename+="/"
+        else:
+            real_filename+=f
+
+    path = f"/home/julius/Desktop/manim-backend/derivatives-app/backend/video/{real_filename}/images/derivatives_simple/ function.png"
     #derivatives-app/backend/video/2x2/images/derivatives_simple/Derivatives_ManimCE_v0.22.0.png
-    
+    print(real_filename)
     mime_type, _ = mimetypes.guess_type(path)
     return FileResponse(
         path,
@@ -63,6 +70,7 @@ async def receive_text(data: dict):
         accepted=True
     else:
         accepted=False
+    
     return {"received": user_text, "length": len(user_text),"accepted":accepted}
 
 
@@ -123,7 +131,13 @@ async def render_video(text,min,max):
 async def get_video(filename: str):
     # Adjust path to your video folder
     #/home/julius/Desktop/manim-main/derivatives-app/backend/2x7
-    path = f"/home/julius/Desktop/manim-backend/derivatives-app/backend/video/{filename}/videos/useful_derivatives/1080p60/Derivatives.mp4"
+    real_filename=""
+    for f in filename:
+        if f=="|":
+            real_filename+="/"
+        else:
+            real_filename+=f
+    path = f"/home/julius/Desktop/manim-backend/derivatives-app/backend/video/{real_filename}/videos/useful_derivatives/1080p60/Derivatives.mp4"
     #derivatives-app/backend/video/2x2/images/derivatives_simple/Derivatives_ManimCE_v0.22.0.png
     await add_to_database()
     mime_type, _ = mimetypes.guess_type(path)

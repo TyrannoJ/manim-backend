@@ -41,15 +41,16 @@ def check_input(func):
     print("check")
     for f in fu:
         for a in f:
-            if not ( 47<ord(a)<58 or a=="-" or a=="." or a=="x" ):
+            if not ( 47<ord(a)<58 or a=="-" or a=="." or a=="x" or a=="/"):
                 accepted=False
+    print("check2")
     for f in fu: #make equations to numbers
         has_x=False
         coefficient=""
         power=""
         for a in f:
             
-            if 47<ord(a)<58 or a=="-" or a==".":
+            if 47<ord(a)<58 or a=="-" or a=="." or a=="/":
                 if has_x != True:
                     coefficient=coefficient+a
                 else:
@@ -66,6 +67,18 @@ def check_input(func):
                 power=0
             if power=="":
                 power=1
+            fraction=False
+            print(coefficient)
+            print(fraction)
+            for c in coefficient:
+                if c=="/":
+                    fraction=True
+            
+            if fraction:
+                frac=coefficient.split("/")
+                
+                print(float(frac[0])/float(frac[1]))
+                coefficient=float(float(frac[0])/float(frac[1]))
             coefficients.append(float(coefficient))
             powers.append(int(power))
         except:
@@ -114,13 +127,14 @@ def get_input():
             power=""
             for a in f:
                 
-                if 47<ord(a)<58 or a=="-" or a==".":
+                if 47<ord(a)<58 or a=="-" or a=="." or a=="/":
                     if has_x != True:
                         coefficient=coefficient+a
                     else:
                         power=power+a
                 else:
                     has_x=True
+            
             try:
                 if coefficient=="":
                     coefficient="1"
@@ -130,10 +144,22 @@ def get_input():
                     power=0
                 if power=="":
                     power=1
+                fraction=False
+                print(coefficient)
+                print(fraction)
+                for c in coefficient:
+                    if c=="/":
+                        fraction=True
+                
+                if fraction:
+                    frac=coefficient.split("/")
+                    
+                    print(float(frac[0])/float(frac[1]))
+                    coefficient=float(float(frac[0])/float(frac[1]))
                 coefficients.append(float(coefficient))
                 powers.append(int(power))
             except:
-                #accepted=False
+                accepted=False
                 print("Invalid Input")
     if coefficients==[]:
         coefficients=[1]
