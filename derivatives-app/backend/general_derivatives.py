@@ -7,7 +7,7 @@ final_powers=[]
 null_points=[]
 extreme_points=[]
 turning_points=[]
-
+fractions=False
 zeros_x_coords=[[],[],[]]
 
 def check_input(func):
@@ -151,7 +151,8 @@ def get_input():
                 
                 if fraction:
                     frac=coefficient.split("/")
-                    
+                    global fractions
+                    fractions=True
                     
                     coefficients.append([float(frac[0]),float(frac[1])].copy())
                 else:
@@ -209,7 +210,17 @@ def make_derivative(co,pow):
             co=0.0
     else:
         co[0]=round(co[0]*pow,3)
-    
+        finished=False
+        while not finished:
+            finished=True
+            for i in range(2,int(co[1])+1):
+                if co[0]%i==0 and co[1]%i==0 and i<=co[0]:
+                    co[0]/=i
+                    co[1]/=i
+                    finished=False
+        if co[1]==1:
+            co=co[0]
+            
     if pow >0:
         pow-=1
     return co,pow
@@ -550,15 +561,18 @@ def draw_graph(i,ranges,cur,ax,final_ranges,coefficients,powers,colors,curves,te
                 text=text
             else:
                 text=text+rf"{co[0]}*x^{co[1]}"
-    
+    shift_val=0.5
+    global fractions
+    if fractions:
+        shift_val=0.7
     if i==0:
         tec=MathTypst(text,color=colors[i]).scale(0.5).to_corner(UL)
         texts.append(tec.copy())
     elif i==1:
-        tec=MathTypst(text,color=colors[i]).scale(0.5).to_corner(UL).shift(0.7*DOWN)
+        tec=MathTypst(text,color=colors[i]).scale(0.5).to_corner(UL).shift(shift_val*DOWN)
         texts.append(tec.copy())
     elif i==2:
-        tec=MathTypst(text,color=colors[i]).scale(0.5).to_corner(UL).shift(1.4*DOWN)
+        tec=MathTypst(text,color=colors[i]).scale(0.5).to_corner(UL).shift(shift_val*2*DOWN)
         
         texts.append(tec.copy())
 
