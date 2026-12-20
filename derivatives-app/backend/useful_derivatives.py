@@ -177,11 +177,11 @@ class Derivatives(Scene):
     
     def update_progress_value(self,number:int):
         output=str(number)+"/12"
-        print(function_text+"aaaaa")
+       
         r=requests.post("http://localhost:8000/change-rendering-infos/",json={"function":function_text,"info":output},timeout=2)
 
     def update_time_value(self,number:int,beginning):
         output=str(number)
-        print(function_text+"bbbbb")
+        
         ti=time.time()
         r=requests.post("http://localhost:8000/change-time-infos/",json={"render":output,"time":ti,"start":beginning},timeout=2)

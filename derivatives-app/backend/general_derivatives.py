@@ -38,12 +38,12 @@ def check_input(func):
                 fu[element]+="-"
                 
     
-    print("check")
+    
     for f in fu:
         for a in f:
             if not ( 47<ord(a)<58 or a=="-" or a=="." or a=="x" or a=="/"):
                 accepted=False
-    print("check2")
+    
     for f in fu: #make equations to numbers
         has_x=False
         coefficient=""
@@ -68,8 +68,7 @@ def check_input(func):
             if power=="":
                 power=1
             fraction=False
-            print(coefficient)
-            print(fraction)
+            
             for c in coefficient:
                 if c=="/":
                     fraction=True
@@ -77,15 +76,14 @@ def check_input(func):
             if fraction:
                 frac=coefficient.split("/")
                 
-                print(float(frac[0])/float(frac[1]))
+                
                 coefficient=float(float(frac[0])/float(frac[1]))
             coefficients.append(float(coefficient))
             powers.append(int(power))
         except:
             accepted=False
             print("Invalid Input")
-    print(coefficients)
-    print(powers)
+    
 
     return accepted
 
@@ -160,7 +158,7 @@ def get_input():
                 powers.append(int(power))
             except:
                 accepted=False
-                print("Invalid Input")
+                
     if coefficients==[]:
         coefficients=[1]
     if powers==[]:
@@ -181,8 +179,7 @@ def create_functions(coefficients,powers):
         final_coefficients.append(coeff.copy())
         final_powers.append(powers.copy())
         solutions=zero_points(coefficients,powers,i)
-        # print(final_coefficients)
-        # print(final_powers)
+     
         if i !=3:
             if solutions:
                 try:
@@ -197,8 +194,7 @@ def create_functions(coefficients,powers):
                 zeros_x_coords[i].sort()
             for j in range(0,len(powers)):
                 coefficients[j],powers[j]=make_derivative(coefficients[j],powers[j])
-                print(coefficients)
-                print(i)
+                
     
     return final_coefficients,final_powers,null_points,extreme_points,turning_points,zeros_x_coords
     
@@ -424,8 +420,7 @@ def size_axes(min_val,max_val):
             y_step=round(y_step)
         if y_step==0:
             y_step=1
-        print(y_val)
-        print(y_val2)
+        
         x_size=12
         y_size=6
     ax=Axes(

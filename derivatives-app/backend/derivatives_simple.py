@@ -18,11 +18,7 @@ class Derivatives(Scene):
                 
         
         final_coefficients,final_powers,null_points,extreme_points,turning_points,zeros_x_coords=gd.create_functions(coefficients,powers)
-        # print(final_coefficients)
-        # print(final_powers)
-        # print(zeros_x_coords)
-        # print(extreme_points)
-        # print(turning_points)
+       
         
         x_val,y_val,x_step,y_step,ax,x_val2,y_val2=gd.size_axes(min,max)
 

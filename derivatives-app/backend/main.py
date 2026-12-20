@@ -48,7 +48,8 @@ async def get_picture(filename: str):
 
     path = f"/home/julius/Desktop/manim-backend/derivatives-app/backend/video/{real_filename}/images/derivatives_simple/ function.png"
     #derivatives-app/backend/video/2x2/images/derivatives_simple/Derivatives_ManimCE_v0.22.0.png
-    print(real_filename)
+    
+    print("Request: " +real_filename)
     mime_type, _ = mimetypes.guess_type(path)
     return FileResponse(
         path,
@@ -64,7 +65,7 @@ async def receive_text(data: dict):
     user_text = data.get("text")
     user_min=data.get("min")
     user_max=data.get("max")
-    print(user_text)
+    print("Input_Picture: " +user_text)
     if gd.check_input(user_text):
         finished=await render_picture(user_text,user_min,user_max)
         accepted=True
@@ -101,7 +102,7 @@ async def receive_text_video(data: dict):
     user_max=data.get("max")
     if gd.check_input(user_text):
         await change_json_value("0/12",user_text)
-        print(user_text)
+        print("Input_Video: " +user_text)
         finished=await render_video(user_text,user_min,user_max)
         accepted=True
     else:
@@ -168,7 +169,7 @@ async def get_values(filename: str):
 async def receive_text(data: dict):
     
     user_text = data.get("text")
-    print(user_text)
+    
     values=await get_values(user_text)
     return values
 
@@ -177,10 +178,9 @@ async def give_render_value(data:dict):
     
     info=data["info"]
     pos=data["function"]
-    print()
-    print("in")
-    print(pos)
-    print(info)
+    
+    print("in:" + pos +", "+ info)
+   
     await change_json_value(info,pos)
     # with open("rendering_infos.json", "r", encoding="utf-8") as f:
     #     data = json.load(f)          # file -> dict
@@ -192,9 +192,9 @@ async def give_render_value(data:dict):
     
 @app.post("/video_render_info/")
 async def send_render_info(user_data:dict):
-    print()
+   
         
-    print("out:")
+    
     try:
         function=user_data.get("out_text")
         with open("/home/julius/Desktop/manim-backend/derivatives-app/backend/rendering_infos.json", "r", encoding="utf-8") as f:
@@ -203,7 +203,7 @@ async def send_render_info(user_data:dict):
             average_data = json.load(f) 
         
         output=data[function]
-        print(output)
+        print("Out:"+ output)
         val=0
         if output[1]=="/":
             val=int(output[0])
@@ -216,13 +216,10 @@ async def send_render_info(user_data:dict):
         else:
             avg_time=average_data[1][val] #1 means max values, 0 means avg. values
         
-        print(avg_time)
         
-        
-        print(function)
         return {"info": str(output),"time":str(avg_time)}
     except:
-        print("nooo")
+        print("error with time infos")
         return {"info": "0","time":"0"}
 
 async def change_json_value(val:str,pos:str):
@@ -240,18 +237,16 @@ async def give_time_value(data:dict):
     time=data["time"]
     start=data["start"]
     render+=start
-    print()
-    print("in2")
-    print(render)
-    print(time)
+    
+    print("in_time:" + render+", "+time)
+   
     await change_time_value(time,render)
 
 async def change_time_value(val:str,pos:str):
     with open("time_infos.json", "r", encoding="utf-8") as f:
         data = json.load(f)          # file -> dict
     data[pos] = val        # change or add a value
-    print(pos[len(pos)-1])
-    print(pos[0:len(pos)-1])
+  
     if pos[len(pos)-1]=="e":
         data[pos[0:len(pos)-1]]=data[pos]-data[pos[0:len(pos)-1]+"s"]
     #del data["old_key"]              # remove a key
@@ -301,7 +296,7 @@ async def make_average(data):
         output2.append(maximum)
     total_output.append(output)
     total_output.append(output2)
-    print(output)
+    print("Saving time data: "+ output)
     with open("average_time.json", "w", encoding="utf-8") as f:
         json.dump(total_output, f, indent=4)  # dict -> file
 
