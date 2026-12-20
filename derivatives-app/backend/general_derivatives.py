@@ -98,8 +98,7 @@ def get_input():
         func=str(input())
         min=int(input())
         max=int(input())
-        print(min)
-        print(max)
+        
         function_text=func
         #fu=func.split("+")
         fu=[""]
@@ -145,8 +144,7 @@ def get_input():
                 if power=="":
                     power=1
                 fraction=False
-                print(coefficient)
-                print(fraction)
+                
                 for c in coefficient:
                     if c=="/":
                         fraction=True
@@ -154,9 +152,10 @@ def get_input():
                 if fraction:
                     frac=coefficient.split("/")
                     
-                    print(float(frac[0])/float(frac[1]))
-                    coefficient=float(float(frac[0])/float(frac[1]))
-                coefficients.append(float(coefficient))
+                    
+                    coefficients.append([float(frac[0]),float(frac[1])].copy())
+                else:
+                    coefficients.append(float(coefficient))
                 powers.append(int(power))
             except:
                 accepted=False
@@ -169,10 +168,20 @@ def get_input():
 
 def create_functions(coefficients,powers):
     #calculate all important values
+    
     for i in range(0,4):
-        final_coefficients.append(coefficients.copy())
+        
+        coeff=[]
+        for f in coefficients:
+            if type(f)==list:
+                coeff.append(f.copy())
+            else:
+                coeff.append(f)
+        final_coefficients.append(coeff.copy())
         final_powers.append(powers.copy())
         solutions=zero_points(coefficients,powers,i)
+        # print(final_coefficients)
+        # print(final_powers)
         if i !=3:
             if solutions:
                 try:
@@ -185,15 +194,22 @@ def create_functions(coefficients,powers):
                 except:
                     print("weird zeros, don't worry")
                 zeros_x_coords[i].sort()
-            for i in range(0,len(powers)):
-                coefficients[i],powers[i]=make_derivative(coefficients[i],powers[i])
+            for j in range(0,len(powers)):
+                coefficients[j],powers[j]=make_derivative(coefficients[j],powers[j])
+                print(coefficients)
+                print(i)
+    
     return final_coefficients,final_powers,null_points,extreme_points,turning_points,zeros_x_coords
     
     
 def make_derivative(co,pow):
-    co=round(co*pow,3)
-    if abs(co)==0.0:
-        co=0.0
+    if type(co)==float:
+        co=round(co*pow,3)
+        if abs(co)==0.0:
+            co=0.0
+    else:
+        co[0]=round(co[0]*pow,3)
+    
     if pow >0:
         pow-=1
     return co,pow
@@ -202,19 +218,30 @@ def final_function(x,co,po):
     y=0
     for i in range(0,len(po)):
         if po[i]>=0:
-            y=y+co[i]*pow(x,po[i])
+            if type(co[i])==float:
+                y=y+co[i]*pow(x,po[i])
+            else:
+                y=y+(co[i][0]/co[i][1])*pow(x,po[i])
     return y
 def zero_points(co,po,iteration):
     x = sp.Symbol('x')
     a=0
     for i in range(0,len(po)):
         if po[i]>=0:
-            a=a+co[i]*x**po[i]
+            if type(co[i])==float:
+                a=a+co[i]*x**po[i]
+            else:
+                a=a+(co[i][0]/co[i][1])*x**po[i]
+    
     
     points=sp.solveset(a,x,domain=sp.S.Reals)
     
-    if co[0]==0 and po[0]<=0:
-        points=sp.solveset(1,x,domain=sp.S.Reals)
+    if type(co[0])==list:
+        if co[0][0]==0 and po[0]<=0:
+            points=sp.solveset(1,x,domain=sp.S.Reals)
+    else:
+        if co[0]==0 and po[0]<=0:
+            points=sp.solveset(1,x,domain=sp.S.Reals)
     
     if iteration==1 and points:
         
@@ -322,9 +349,19 @@ def size_axes(min_val,max_val):
         y_val=round(y_val,2)
         
         if x_val==0:
-            x_val=5
+            if y_val==0:
+                cutoff=10
+            else:
+                cutoff=y_val*2
+            for x in np.arange(float(-100),float(100),0.1):
+                y=final_function(x,final_coefficients[0],final_powers[0])
+                if abs(y)<cutoff:
+                    x_val=abs(x)*1.5
+                    break
+            if x_val==0:
+                x_val=5
         if y_val==0:
-            y_val=5
+            y_val=10
         x_val2=-x_val
         if y_val>0:
             y_val2=-y_val
@@ -363,9 +400,17 @@ def size_axes(min_val,max_val):
         if y_val2==y_val:
             y_val+=1
         x_step=round((abs(x_val)+abs(x_val2))/8,2)
+        if x_step>0.1:
+            x_step=round(x_step,1)
+        if x_step >0.5:
+            x_step=round(x_step)
         if x_step==0:
             x_step=1
         y_step=round((abs(y_val)+abs(y_val2))/8,2)
+        if y_step>0.1:
+            y_step=round(y_step,1)
+        if y_step >0.5:
+            y_step=round(y_step)
         if y_step==0:
             y_step=1
         print(y_val)
@@ -462,7 +507,7 @@ def draw_graph(i,ranges,cur,ax,final_ranges,coefficients,powers,colors,curves,te
     for co,po in zip(coefficients,powers):
         function_sorter.append([co,po])
     function_sorter.sort(key=lambda x:x[1],reverse=True)
-    print(function_sorter)
+    
     for j,co in enumerate(function_sorter):
         if j==0 or str(co[0])[0]=="-" or co[1]<0:
             pass
@@ -470,25 +515,50 @@ def draw_graph(i,ranges,cur,ax,final_ranges,coefficients,powers,colors,curves,te
             continue
         else:
             text+="+"
+        
+        if type(co[0])!=float and type(co[0])!=int:
+            if co[0][0].is_integer():
+                co[0][0]=int(co[0][0])
+            if co[0][1].is_integer():
+                co[0][1]=int(co[0][1])
+            
+                
+            if co[0][0]==0.0:
+                if j==0:
+                    text+="0"
+                    continue
+                else:
+                    continue
 
-        if co[0].is_integer():
-            co[0]=int(co[0])
-        if co[1]==0:
-            text=text+rf"{co[0]}"
-        elif co[1]==1:
-            text=text+rf"{co[0]}*x"
-        elif co[1]<0:
-            text=text
+            if co[1]==0:
+                text=text+rf"{co[0][0]}/{co[0][1]}"
+            elif co[1]==1:
+                text=text+rf"{co[0][0]}/{co[0][1]}*x"
+            elif co[1]<0:
+                text=text
+            else:
+                text=text+rf"{co[0][0]}/{co[0][1]}*x^{co[1]}"
         else:
-            text=text+rf"{co[0]}*x^{co[1]}"
+            if co[0].is_integer():
+                co[0]=int(co[0])
+            
+            if co[1]==0:
+                text=text+rf"{co[0]}"
+            elif co[1]==1:
+                text=text+rf"{co[0]}*x"
+            elif co[1]<0:
+                text=text
+            else:
+                text=text+rf"{co[0]}*x^{co[1]}"
+    
     if i==0:
         tec=MathTypst(text,color=colors[i]).scale(0.5).to_corner(UL)
         texts.append(tec.copy())
     elif i==1:
-        tec=MathTypst(text,color=colors[i]).scale(0.5).to_corner(UL).shift(0.5*DOWN)
+        tec=MathTypst(text,color=colors[i]).scale(0.5).to_corner(UL).shift(0.7*DOWN)
         texts.append(tec.copy())
     elif i==2:
-        tec=MathTypst(text,color=colors[i]).scale(0.5).to_corner(UL).shift(DOWN)
+        tec=MathTypst(text,color=colors[i]).scale(0.5).to_corner(UL).shift(1.4*DOWN)
         
         texts.append(tec.copy())
 
